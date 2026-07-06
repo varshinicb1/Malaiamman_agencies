@@ -13,7 +13,7 @@ export function Hero() {
            style={{ background: 'radial-gradient(circle at center, transparent 0%, hsl(var(--background)) 80%)' }} 
       />
 
-      <div className="container relative z-10 px-4 md:px-6 flex flex-col items-center text-center mt-24 md:mt-20">
+      <div className="container relative z-10 px-4 md:px-6 flex flex-col items-center text-center mt-32 md:mt-28">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-secondary/30 bg-secondary/10 backdrop-blur-sm mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
           <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
           <span className="text-xs font-semibold tracking-widest text-secondary uppercase">
