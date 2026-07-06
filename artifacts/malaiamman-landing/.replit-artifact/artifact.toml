@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Malaiamman Agencies"
+version = "1.0.0"
+id = "artifacts/malaiamman-landing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24213
+
+[services.development]
+run = "pnpm --filter @workspace/malaiamman-landing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/malaiamman-landing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/malaiamman-landing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24213"
+BASE_PATH = "/"
