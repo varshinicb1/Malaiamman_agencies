@@ -1,0 +1,26 @@
+kind = "web"
+previewPath = "/admin/"
+title = "Malaiamman Admin"
+version = "1.0.0"
+id = "artifacts/malaiamman-admin"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/admin/" ]
+localPort = 24300
+
+[services.development]
+run = "flutter run -d web-server --web-port $PORT --web-hostname 0.0.0.0 --web-browser-flag --disable-web-security"
+
+[services.production]
+build = [ "flutter", "build", "web", "--base-href", "/admin/" ]
+serve = "static"
+publicDir = "artifacts/malaiamman-admin/build/web"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24300"
